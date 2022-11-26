@@ -1,6 +1,39 @@
 ### Growthcraft Mod Class
 Remove `onItemsRegistry(...)`
 
+Change `ColorHandlerEvent.Item` to `RegisterColorHandlersEvent.Item`
+
+### Growthcraft Item Renderer Class
+
+Change `ColorHandlerEvent.Item` to `RegisterColorHandlersEvent.Item`
+
+### Growthcraft Fluid Init
+
+Replace all Fluid registrations with the following:
+```
+    public static final FluidRegistryContainer APPLE_CIDER_FLUID = new FluidRegistryContainer(
+            FluidUtils.getFluidNames(Reference.UnlocalizedName.APPLE_CIDER).get(FluidUtils.STILL),
+            FluidType.Properties.create().canSwim(true).canDrown(true).canPushEntity(true).supportsBoating(true),
+            () -> FluidRegistryContainer.createExtension(
+                    new FluidRegistryContainer.ClientExtensions(
+                            Reference.MODID,
+                            FluidUtils.getFluidNames(Reference.UnlocalizedName.APPLE_CIDER).get(FluidUtils.STILL)
+                    ).tint(APPLE_CIDER_FLUID_COLOR.toIntValue())
+                            .fogColor(
+                                    APPLE_CIDER_FLUID_COLOR.getColor().getRed(),
+                                    APPLE_CIDER_FLUID_COLOR.getColor().getGreen(),
+                                    APPLE_CIDER_FLUID_COLOR.getColor().getBlue()
+                            )
+            ),
+            BlockBehaviour.Properties.copy(Blocks.WATER),
+            new Item.Properties().tab(CREATIVE_TAB).stacksTo(1)
+    );
+```
+
+
+
+### Growthcraft Fluid Classes
+Remove all Fluid classes.
 
 ### Growthcraft Block Init
 Replace `excludeBlockItemRegistry` with 
