@@ -15,7 +15,7 @@ The Culture Jar will allow you to grow your own yeast and start cultures. Most r
 
 | Fluid | Item to Duplicate |
 | ----- | --------------- |
-| Purple Grape Juice  Red Grape Juice  White Grape Juice | Bayanus Yeast |
+| Purple Grape Juice<br />Red Grape Juice<br />White Grape Juice | Bayanus Yeast |
 | Skim Milk | Starter Culture |
 | Wort | Brewers Yeast |
 | Wort | Lager Yeast |
